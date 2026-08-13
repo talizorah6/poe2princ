@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Path of Exile 2 · Guía completa de mecánicas y ligas</title>
+<style>
+  :root{
+    --bg:#0b0906; --bg2:#120e08; --panel:#191309; --panel2:#221a0e;
+    --line:#3a2e1a; --line2:#4d3d22;
+    --gold:#d8b464; --gold2:#f0d79c; --teal:#4fd1c5; --text:#efe6d4;
+    --muted:#b3a488; --dim:#84775f; --red:#e07a63; --green:#84cf95; --purple:#b494f2; --blue:#74b7ea;
+    --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:74px}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(1200px 620px at 78% -8%, rgba(216,180,100,.11), transparent 60%),
+      radial-gradient(900px 520px at 6% 4%, rgba(79,209,197,.06), transparent 55%),
+      var(--bg);
+    color:var(--text); line-height:1.62; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold);text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .accent{color:var(--gold2)} .tealtxt{color:var(--teal)}
+
+  /* NAVBAR */
+  nav.top{
+    position:sticky;top:0;z-index:100;
+    background:rgba(11,9,6,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.top .inner{max-width:1120px;margin:0 auto;padding:0 22px;height:58px;display:flex;align-items:center;gap:8px}
+  .brand{font-weight:800;letter-spacing:.5px;margin-right:auto;display:flex;align-items:center;gap:10px;font-size:15px}
+  .brand .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--gold),#8a6a2a);display:grid;place-items:center;color:#1c1405;font-weight:900}
+  nav.top a.navlink{
+    color:var(--muted);font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap;
+  }
+  nav.top a.navlink:hover{color:var(--text);background:var(--panel)}
+  nav.top a.navlink.active{color:var(--gold2);background:var(--panel2)}
+  .nav-scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .nav-scroll::-webkit-scrollbar{display:none}
+  @media(max-width:820px){ .brand span.full{display:none} }
+
+  /* HERO */
+  header.hero{text-align:center;padding:72px 22px 48px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .kicker{display:inline-block;letter-spacing:.3em;text-transform:uppercase;font-size:11.5px;color:var(--teal);
+    border:1px solid var(--line);padding:6px 15px;border-radius:40px;margin-bottom:22px}
+  header.hero h1{font-size:clamp(30px,5.4vw,56px);line-height:1.08;font-weight:800;letter-spacing:.4px;
+    background:linear-gradient(180deg,#fff6e2,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:16px}
+  header.hero p.sub{max-width:680px;margin:0 auto;color:var(--muted);font-size:17px}
+  .hero-badges{margin-top:28px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .hero-badges span{font-size:13px;color:var(--gold2);background:var(--panel);border:1px solid var(--line);padding:8px 15px;border-radius:9px}
+  .hero-cta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{cursor:pointer;font-weight:700;font-size:14px;padding:11px 20px;border-radius:10px;border:1px solid var(--line2);transition:.16s}
+  .btn.primary{background:var(--gold);color:#1c1405;border-color:var(--gold)}
+  .btn.primary:hover{background:var(--gold2)}
+  .btn.ghost{background:transparent;color:var(--text)}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
+
+  section{padding:60px 0;border-bottom:1px solid rgba(58,46,26,.5)}
+  h2.section{font-size:27px;font-weight:800;margin:0 0 6px;display:flex;align-items:center;gap:13px}
+  h2.section .bar{width:28px;height:3px;background:var(--gold);border-radius:3px}
+  .section-intro{color:var(--muted);margin-bottom:30px;max-width:760px;font-size:15.5px}
+  .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--teal);font-weight:700;margin-bottom:8px}
+
+  /* CONCEPTS */
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .18s,border-color .18s}
+  .card:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .card .ico{font-size:26px;margin-bottom:10px}
+  .card h3{font-size:16px;margin-bottom:6px;color:var(--gold2)}
+  .card p{font-size:14px;color:var(--muted)}
+  .card p b{color:var(--text)}
+
+  /* ATLAS DIAGRAM */
+  .atlas-flex{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+  @media(max-width:840px){ .atlas-flex{grid-template-columns:1fr} }
+  .flow{display:flex;flex-direction:column;gap:12px}
+  .flow .step{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+  .flow .num{flex:none;width:30px;height:30px;border-radius:9px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;font-weight:800;color:var(--gold2)}
+  .flow .step h4{font-size:15.5px;margin-bottom:2px}
+  .flow .step p{font-size:14px;color:var(--muted)}
+  .diagram{background:radial-gradient(circle at 50% 45%,rgba(216,180,100,.10),transparent 70%),var(--bg2);
+    border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;position:sticky;top:74px}
+  .diagram .cap{font-size:13px;color:var(--dim);margin-top:8px}
+
+  /* TABLE */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:8px}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+  thead th{background:var(--panel2);color:var(--gold2);text-align:left;padding:12px 14px;font-size:13px;letter-spacing:.04em;border-bottom:1px solid var(--line2)}
+  tbody td{padding:12px 14px;border-bottom:1px solid rgba(58,46,26,.5);color:var(--muted)}
+  tbody tr:last-child td{border-bottom:none}
+  tbody td b{color:var(--text)}
+  tbody tr:hover td{background:rgba(216,180,100,.04)}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--panel2);border:1px solid var(--line2);color:var(--gold2)}
+
+  /* CALLOUTS */
+  .callout{border-radius:12px;padding:16px 18px;margin:22px 0;font-size:14.5px}
+  .callout.tip{background:rgba(79,209,197,.06);border:1px solid rgba(79,209,197,.28)}
+  .callout.tip .h{color:var(--teal)}
+  .callout.warn{background:rgba(224,122,99,.08);border:1px solid rgba(224,122,99,.3)}
+  .callout.warn .h{color:var(--red)}
+  .callout .h{font-weight:700;font-size:14px;margin-bottom:5px;display:flex;gap:8px;align-items:center}
+
+  /* MECHANIC SELECTOR */
+  .chiprow{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+  .chip{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:10px;
+    padding:9px 14px;font-size:14px;font-weight:600;transition:.16s;display:flex;align-items:center;gap:8px}
+  .chip:hover{border-color:var(--gold);color:var(--text)}
+  .chip.active{background:var(--gold);color:#1c1405;border-color:var(--gold)}
+  .chip .e{font-size:16px}
+  .detail{display:none;animation:fade .32s ease}
+  .detail.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+
+  .mech-head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:22px 24px;border-radius:16px 16px 0 0;border:1px solid var(--line);border-bottom:none}
+  .mech-head .big{font-size:34px;line-height:1}
+  .mech-head h3{font-size:25px;font-weight:800}
+  .mech-head .role{margin-left:auto;font-size:12.5px;color:var(--muted);text-align:right}
+  .mech-body{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:0 0 16px 16px;padding:24px}
+  .lead{font-size:15.5px;color:var(--text);margin-bottom:20px}
+  .subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+  .box .bh{font-weight:700;color:var(--gold2);font-size:14px;margin-bottom:7px;display:flex;gap:8px;align-items:center}
+  .box p,.box li{font-size:13.6px;color:var(--muted)}
+  .box ul{margin:0 0 0 16px}
+  .box ul li{margin-bottom:4px}
+  .steps-inline{counter-reset:s;margin:6px 0 0}
+  .steps-inline li{list-style:none;position:relative;padding-left:26px;margin-bottom:7px;font-size:14px;color:var(--muted)}
+  .steps-inline li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--panel2);border:1px solid var(--line2);color:var(--gold2);font-size:11px;font-weight:800;display:grid;place-items:center}
+  .tabtag{display:inline-flex;align-items:center;gap:7px;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:8px 12px;font-size:13.5px;margin-top:6px}
+  .tabtag .d{width:9px;height:9px;border-radius:2px;background:var(--gold)}
+
+  /* LEAGUES */
+  .lg-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;padding:24px 26px 20px;border-radius:16px 16px 0 0;border:1px solid var(--line);border-bottom:none;position:relative;overflow:hidden}
+  .lg-head .patch{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .lg-head h3{font-size:28px;font-weight:800;margin-top:2px}
+  .lg-head .meta{margin-left:auto;text-align:right;font-size:14px;color:var(--muted)}
+  .lg-head .meta .date{color:var(--gold2);font-weight:700}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:5px 11px;border-radius:20px;margin-top:6px}
+  .tag.current{background:rgba(132,207,149,.15);color:var(--green);border:1px solid rgba(132,207,149,.4)}
+  .tag.base{background:rgba(116,183,234,.15);color:var(--blue);border:1px solid rgba(116,183,234,.4)}
+  .lg-body{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:0 0 16px 16px;padding:24px}
+  .hl{background:var(--panel2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:16px 18px;margin-bottom:20px}
+  .hl .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  .hl h4{font-size:19px;margin:4px 0 6px}
+  .hl p{color:var(--muted);font-size:14.5px}
+  .block-title{font-weight:700;color:var(--gold2);font-size:15px;margin:20px 0 10px;display:flex;align-items:center;gap:9px}
+
+  /* GLOSSARY */
+  .search{width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:11px;color:var(--text);padding:13px 16px;font-size:15px;margin-bottom:18px}
+  .search::placeholder{color:var(--dim)}
+  .search:focus{outline:none;border-color:var(--gold)}
+  .glos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .term{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+  .term h4{font-size:15px;color:var(--gold2);margin-bottom:3px}
+  .term p{font-size:13.6px;color:var(--muted)}
+  .noresult{color:var(--dim);font-size:14px;padding:10px 2px}
+
+  footer{padding:44px 22px 70px;text-align:center;color:var(--dim);font-size:13px}
+  footer .src{margin-top:12px;font-size:12px;color:var(--dim);line-height:2}
+  footer a{color:var(--muted)}
+  .totop{position:fixed;right:20px;bottom:20px;z-index:90;width:44px;height:44px;border-radius:12px;background:var(--gold);color:#1c1405;border:none;font-size:20px;font-weight:900;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s}
+  .totop.show{opacity:1;pointer-events:auto}
+
+  /* CLASSES */
+  .class-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .class-card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:20px;border-top:3px solid var(--gold)}
+  .class-card .top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .class-card .emoji{font-size:26px}
+  .class-card h3{font-size:19px;font-weight:800}
+  .class-card .attr{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.05em}
+  .class-card .desc{font-size:14px;color:var(--muted);margin:6px 0 12px}
+  .diff{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;margin-left:auto}
+  .diff.f{background:rgba(132,207,149,.16);color:var(--green);border:1px solid rgba(132,207,149,.4)}
+  .diff.m{background:rgba(216,180,100,.16);color:var(--gold2);border:1px solid rgba(216,180,100,.4)}
+  .diff.h{background:rgba(224,122,99,.14);color:var(--red);border:1px solid rgba(224,122,99,.4)}
+  .asc{border-top:1px solid var(--line);padding-top:11px;margin-top:4px}
+  .asc .a{display:flex;gap:9px;font-size:13.5px;margin-bottom:7px}
+  .asc .a .nm{color:var(--gold2);font-weight:700;flex:none}
+  .asc .a .tx{color:var(--muted)}
+  .asc .a.new .nm:after{content:"NUEVA";font-size:9px;background:var(--teal);color:#08201e;padding:1px 5px;border-radius:5px;margin-left:6px;font-weight:800;vertical-align:middle}
+  .asc .soon{font-size:12.5px;color:var(--dim);font-style:italic}
+
+  /* BUILDS */
+  .build-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .build{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:13px;padding:17px 18px;transition:.16s}
+  .build:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .build .bh{display:flex;align-items:center;gap:9px;margin-bottom:3px}
+  .build .rank{width:24px;height:24px;flex:none;border-radius:7px;background:var(--panel2);border:1px solid var(--line2);color:var(--gold2);font-weight:800;font-size:12px;display:grid;place-items:center}
+  .build h4{font-size:16px}
+  .build .cls{font-size:12.5px;color:var(--teal);font-weight:600;margin-bottom:8px}
+  .build p{font-size:13.6px;color:var(--muted);margin-bottom:9px}
+  .build .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .build .t{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:16px;background:var(--panel2);border:1px solid var(--line2);color:var(--gold2)}
+  .build .t.dmg{color:var(--purple);border-color:rgba(180,148,242,.4)}
+
+  /* MASTERS */
+  .master-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .master{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:20px}
+  .master .mh{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+  .master .av{width:44px;height:44px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:22px;border:1px solid var(--line2)}
+  .master h3{font-size:18px}
+  .master .spec{font-size:12px;color:var(--teal);font-weight:700}
+  .master p{font-size:13.8px;color:var(--muted);margin-bottom:9px}
+  .master .foc{font-size:13px;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+  .master .foc b{color:var(--gold2)}
+
+  /* TIER / FARMEO */
+  .tier{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 8px;border-radius:7px;font-weight:800;font-size:13px;border:1px solid}
+  .tier.S{background:rgba(224,122,99,.16);color:#ff9a7a;border-color:rgba(224,122,99,.5)}
+  .tier.A{background:rgba(216,180,100,.16);color:var(--gold2);border-color:rgba(216,180,100,.5)}
+  .tier.B{background:rgba(132,207,149,.14);color:var(--green);border-color:rgba(132,207,149,.45)}
+  .tier.C{background:rgba(116,183,234,.13);color:var(--blue);border-color:rgba(116,183,234,.4)}
+  .tier.D{background:var(--panel2);color:var(--muted);border-color:var(--line2)}
+  .rune-name{color:var(--text);font-weight:700}
+  .rune-en{color:var(--dim);font-size:12px}
+  .farm-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  @media(max-width:840px){ .farm-cols{grid-template-columns:1fr} }
+
+  @media(max-width:600px){
+    .lg-head .meta{margin-left:0;text-align:left;width:100%}
+    .mech-head .role{margin-left:0;text-align:left;width:100%}
+    .diagram{position:static}
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="inner">
+    <div class="brand"><span class="logo">P2</span><span class="full">PoE2 · Guía de mecánicas</span></div>
+    <div class="nav-scroll">
+      <a class="navlink" href="#basico">Básicos</a>
+      <a class="navlink" href="#clases">Clases</a>
+      <a class="navlink" href="#builds">Builds</a>
+      <a class="navlink" href="#endgame">Atlas y Tablillas</a>
+      <a class="navlink" href="#maestros">Maestros</a>
+      <a class="navlink" href="#mecanicas">Mecánicas</a>
+      <a class="navlink" href="#ligas">Ligas</a>
+      <a class="navlink" href="#farmeo">Farmeo</a>
+      <a class="navlink" href="#consejos">Consejos</a>
+      <a class="navlink" href="#glosario">Glosario</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <span class="kicker">Path of Exile 2 · Early Access · v0.5 Runes of Aldur</span>
+    <h1>Guía completa de mecánicas y ligas de Path&nbsp;of&nbsp;Exile&nbsp;2</h1>
+    <p class="sub">Desde cero: qué son las <b class="accent">tablillas</b>, cómo funciona el <b class="accent">Atlas</b>, cada <b class="accent">mecánica de mundo</b> paso a paso y todas las <b class="accent">ligas</b> hasta la actual, <b class="accent">Runes of Aldur</b>. Pensada para principiantes, sin dar nada por sabido.</p>
+    <div class="hero-badges">
+      <span>🎯 Explicado para novatos</span>
+      <span>🧙 8 clases · 22 ascendencias</span>
+      <span>⚔️ Builds de la comunidad</span>
+      <span>🧩 10 mecánicas + tablillas</span>
+      <span>🗺️ 5 versiones (2024–2026)</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn primary" href="#endgame">Empezar por el Atlas</a>
+      <a class="btn ghost" href="#mecanicas">Ver las mecánicas</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- BÁSICOS -->
+  <section id="basico">
+    <div class="eyebrow">Antes de nada</div>
+    <h2 class="section"><span class="bar"></span>Conceptos que se repiten en todo el juego</h2>
+    <p class="section-intro">Si es tu primer ARPG de este estilo, estos ocho términos son la base. Aparecerán una y otra vez en las secciones siguientes, así que vale la pena tenerlos claros.</p>
+    <div class="grid g3" id="basics-grid"></div>
+    <div class="callout warn">
+      <div class="h">⚠️ Nota de precisión y actualidad</div>
+      PoE2 está en <b>Acceso Anticipado</b> y cambia con frecuencia (parches 0.5.1, 0.5.3…). Varias de estas ligas y mecánicas son <b>posteriores a mi fecha de corte de conocimiento</b>, así que esta guía se apoya en fuentes web actuales (agosto 2026): Maxroll, Mobalytics, PoE Vault, la wiki Fextralife y poe2db. Algunas cifras exactas varían entre fuentes; las he marcado con <b>«(verificar)»</b> y conviene contrastarlas con las <b>notas de parche oficiales de GGG</b>. Las fuentes están al final.
+      <br><br><b>Sobre el idioma:</b> el juego no está traducido al español, así que los nombres propios (Breach, Waystone, las clases…) se mantienen en inglés <b>tal como los verás en pantalla</b>, pero siempre con su explicación en español al lado para que puedas reconocerlos mientras juegas.
+    </div>
+  </section>
+
+  <!-- CLASES Y ASCENDENCIAS -->
+  <section id="clases">
+    <div class="eyebrow">Tu personaje</div>
+    <h2 class="section"><span class="bar"></span>Clases y Ascendencias</h2>
+    <p class="section-intro">En 0.5 hay <b>8 clases base</b> jugables (de 12 previstas para el 1.0) y <b>22 ascendencias</b> en total. Eliges la clase al crear el personaje; la <b>ascendencia</b> (la especialización que define tu poder) la desbloqueas superando las <b>Trials</b>. La etiqueta de dificultad es orientativa para novatos.</p>
+    <div class="class-grid" id="class-grid"></div>
+    <div class="callout tip">
+      <div class="h">🎓 ¿Cuál elijo de novato?</div>
+      Para un primer personaje van muy bien <b>Sorceress</b> (caster clásico a distancia), <b>Mercenary</b> (ballesta segura) o <b>Witch Infernalist</b> (invocador que deja que peleen tus esbirros). Todas atacan desde lejos y perdonan errores. Deja el <b>Monk</b> y el <b>Druid</b> para cuando domines los combos y las transformaciones.
+    </div>
+  </section>
+
+  <!-- BUILDS -->
+  <section id="builds">
+    <div class="eyebrow">Cómo jugar cada clase</div>
+    <h2 class="section"><span class="bar"></span>Builds favoritas de la comunidad</h2>
+    <p class="section-intro">Combinaciones populares en la liga actual <b>Runes of Aldur (0.5)</b>, ordenadas de más accesible a más avanzada. Piensa en ellas como puntos de partida: para el paso a paso completo (árbol, gemas, equipo) usa las guías de Maxroll o Mobalytics.</p>
+    <div class="callout warn">
+      <div class="h">⚠️ El «meta» caduca rápido</div>
+      Esta lista es una <b>foto fija de agosto 2026</b>. El equilibrio de PoE2 cambia con cada parche e incluso a mitad de liga con <i>hotfixes</i>, así que los rankings se mueven. No la tomes como definitiva: verifica en guías actualizadas antes de invertir mucha currency. Algunos detalles (p. ej. la skill principal exacta del Monk) varían entre fuentes <span class="tealtxt">(verificar)</span>.
+    </div>
+    <div class="build-grid" id="build-grid"></div>
+    <div class="block-title">🧭 Qué hace bueno a un build de principiante (esto NO caduca)</div>
+    <div class="grid g3" id="starter-traits"></div>
+  </section>
+
+  <!-- ENDGAME / ATLAS / TABLILLAS -->
+  <section id="endgame">
+    <div class="eyebrow">El corazón del endgame</div>
+    <h2 class="section"><span class="bar"></span>El Atlas, las Torres y las Tablillas</h2>
+    <p class="section-intro">Cuando terminas la campaña empieza el «endgame»: jugar <b>Mapas</b> sin fin dentro del <b>Atlas</b>. Aquí es donde entran las <b>tablillas</b>, la herramienta con la que decides qué mecánicas y qué botín aparecen en tus mapas. Es, probablemente, el sistema que más cuesta entender al principio.</p>
+
+    <div class="atlas-flex">
+      <div class="flow">
+        <div class="step"><div class="num">1</div><div><h4>Waystones = tus mapas</h4><p>Los <b>Waystones</b> (piedras de senda) son objetos consumibles con un nivel (tier) y modificadores, como un objeto normal. Los metes en el <b>Map Device</b> de tu guarida para abrir un mapa de endgame.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h4>El Atlas está cubierto de niebla</h4><p>Es un enorme mapa de mundos conectados. Cada nodo es un mapa jugable; al completarlos revelas la niebla y avanzas hacia nodos nuevos, incluidos jefes y nodos únicos.</p></div></div>
+        <div class="step"><div class="num">3</div><div><h4>Completa una Torre</h4><p>Las <b>Torres</b> (Lost / Precursor Towers) son nodos especiales. Al terminarlas activas un <b>Precursor Beacon</b> que revela la zona, suelta una tablilla gratis y <b>habilita las ranuras</b> de la torre. En 0.5, la primera torre levanta además una <b>Fortaleza</b> que da puntos del árbol del Atlas <span class="tealtxt">(verificar)</span>.</p></div></div>
+        <div class="step"><div class="num">4</div><div><h4>Inserta tablillas en la Torre</h4><p>Colocas <b>tablillas</b> en las ranuras (hasta <b>3 por torre</b>). Cada tablilla aplica sus efectos a <b>todos los mapas dentro del radio</b> de esa torre: «X mapas en alcance quedan <i>irradiados</i>» (≈12–18 mapas en 0.5 <span class="tealtxt">(verificar)</span>).</p></div></div>
+        <div class="step"><div class="num">5</div><div><h4>Juega los mapas potenciados</h4><p>Los mapas dentro del radio salen «jugosos»: con la mecánica elegida y más botín. Cuanto más los juegas, más tablillas recuperas. Un buen ciclo se autoabastece.</p></div></div>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 300 300" width="100%" style="max-width:320px">
+          <defs>
+            <radialGradient id="rad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#d8b464" stop-opacity="0.28"/>
+              <stop offset="70%" stop-color="#d8b464" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#d8b464" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="150" cy="150" r="130" fill="url(#rad)" stroke="#4d3d22" stroke-dasharray="4 6"/>
+          <circle cx="150" cy="150" r="88" fill="none" stroke="#3a2e1a" stroke-dasharray="3 5"/>
+          <!-- map nodes -->
+          <g fill="#241a0e" stroke="#4d3d22">
+            <circle cx="150" cy="55" r="12"/><circle cx="225" cy="95" r="12"/><circle cx="238" cy="180" r="12"/>
+            <circle cx="185" cy="235" r="12"/><circle cx="95" cy="235" r="12"/><circle cx="62" cy="175" r="12"/>
+            <circle cx="70" cy="92" r="12"/><circle cx="150" cy="150" r="0.1"/>
+          </g>
+          <g fill="#d8b464" font-size="11" text-anchor="middle" font-family="sans-serif">
+            <text x="150" y="59">🗺️</text><text x="225" y="99">🗺️</text><text x="238" y="184">🗺️</text>
+            <text x="185" y="239">🗺️</text><text x="95" y="239">🗺️</text><text x="62" y="179">🗺️</text><text x="70" y="96">🗺️</text>
+          </g>
+          <!-- tower -->
+          <rect x="135" y="128" width="30" height="44" rx="5" fill="#221a0e" stroke="#d8b464" stroke-width="2"/>
+          <rect x="140" y="120" width="20" height="12" rx="3" fill="#d8b464"/>
+          <text x="150" y="196" text-anchor="middle" fill="#f0d79c" font-size="12" font-weight="bold" font-family="sans-serif">Torre</text>
+        </svg>
+        <div class="cap">Una Torre con tablillas irradia los mapas dentro de su radio. Si dos torres se solapan, sus efectos numéricos se suman y puedes combinar mecánicas distintas en el mismo mapa.</div>
+      </div>
+    </div>
+
+    <div class="block-title">🪧 Qué es exactamente una tablilla (Precursor Tablet)</div>
+    <p class="section-intro" style="margin-bottom:16px">Es un objeto consumible que se inserta en una torre ya completada. Tiene <b>prefijos genéricos</b> (más cantidad y rareza de botín, densidad de monstruos, oro, esencias…) y <b>sufijos específicos</b> según su tipo, que añaden una mecánica concreta a los mapas del radio. Se pueden <b>craftear con currency</b> igual que un objeto (Transmutation, Regal, Exalted, Chaos…) para mejorar sus modificadores. Estos son los tipos principales:</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Tablilla</th><th>Qué añade a los mapas del radio</th><th>Para qué la usas</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill">Genérica / Irradiated</span></td><td>Solo el «zumo» general: más cantidad, rareza, densidad, oro…</td><td>Base sin mecánica ligada; subir botín en bruto.</td></tr>
+          <tr><td><span class="pill">Overseer</span></td><td>Jefes de mapa adicionales que sueltan Waystones y botín.</td><td><b>Sostener tus Waystones</b> para no quedarte sin mapas. Muy recomendable de novato.</td></tr>
+          <tr><td><span class="pill">Breach</span></td><td>Grietas de Breach en cada mapa.</td><td>Farmear Breach Splinters, catalysts y anillos.</td></tr>
+          <tr><td><span class="pill">Ritual</span></td><td>Altares de Ritual.</td><td>Acumular Tribute, Omens y únicos.</td></tr>
+          <tr><td><span class="pill">Delirium</span></td><td>Niebla de Delirium.</td><td>Simulacrum Splinters y botín denso (con riesgo).</td></tr>
+          <tr><td><span class="pill">Abyss</span></td><td>Grietas de Abyss (soporta hasta 2 mods).</td><td>Bones/Desecrated Currency y cofres abisales.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-intro" style="margin:12px 0 0;font-size:13.5px;color:var(--dim)">⚠️ Ojo: la <b>Expedición</b> (Runes of Aldur) <b>no tiene tablilla propia</b>. Es la mecánica de liga y se amplía con <b>Logbooks</b> y <b>Sagas</b>, no con Precursor Tablets (solo las tablillas «Irradiated» genéricas rozan las Grand Expeditions). Lo detallo en la sección de Mecánicas.</p>
+
+    <div class="block-title">🔧 Tabla comparativa: prefijos y sufijos de las tablillas</div>
+    <p class="section-intro" style="margin-bottom:14px">Una tablilla puede ser <b>Normal</b> o <b>Magic</b> (1 prefijo + 1 sufijo); los nodos del árbol del Atlas y las tablillas únicas pueden ampliar sus modificadores <span class="tealtxt">(verificar)</span>. Los <b>prefijos</b> suben el botín en bruto y son comunes a todos los tipos; los <b>sufijos</b> dependen del tipo y añaden contenido concreto al mapa.</p>
+
+    <div class="g2 grid" style="align-items:start">
+      <div>
+        <div style="font-weight:700;color:var(--gold2);font-size:14px;margin-bottom:8px">Prefijos comunes (botín en bruto)</div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Prefijo</th><th>Valor aprox. <span style="font-weight:400;color:var(--dim)">(verificar en poe2db)</span></th></tr></thead>
+            <tbody>
+              <tr><td><b>Cantidad de objetos</b> (Quantity)</td><td>≈ 3–7%</td></tr>
+              <tr><td><b>Rareza de objetos</b> (Rarity)</td><td>≈ 10–15%</td></tr>
+              <tr><td><b>Densidad</b> (Pack Size)</td><td>≈ 3–7%</td></tr>
+              <tr><td>Monstruos <b>mágicos</b></td><td>≈ 15–25%</td></tr>
+              <tr><td>Monstruos <b>raros</b></td><td>≈ 10–15%</td></tr>
+              <tr><td><b>Oro</b> encontrado</td><td>≈ 10–15%</td></tr>
+              <tr><td><b>Experiencia</b></td><td>≈ 5–10%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:700;color:var(--gold2);font-size:14px;margin-bottom:8px">Sufijos por tipo de tablilla</div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Tipo</th><th>Sufijos característicos</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pill">Genérica</span></td><td>+Waystones, y probabilidad de <b>Shrines / Essences / Azmeri Spirits / Rogue Exiles</b> (≈30–50%).</td></tr>
+              <tr><td><span class="pill">Overseer</span></td><td>«2–4 mapas del alcance contienen <b>Jefes</b>» + cantidad y Waystones extra.</td></tr>
+              <tr><td><span class="pill">Breach</span></td><td>Más monstruos mágicos/raros en Breach, más <b>Splinters</b>, apertura más rápida.</td></tr>
+              <tr><td><span class="pill">Ritual</span></td><td>Menor coste de <b>Tribute</b>, capacidad de reroll, más <b>Omens</b>, monstruos revividos raros.</td></tr>
+              <tr><td><span class="pill">Delirium</span></td><td>Más <b>Simulacrum Splinters</b>, mayor duración de niebla, más recompensa.</td></tr>
+              <tr><td><span class="pill">Abyss</span></td><td>Más grietas de Abyss (soporta hasta 2 mods).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="section-intro" style="margin:12px 0 0;font-size:13.5px;color:var(--dim)">El implícito «(X) mapas en alcance quedan irradiados» ronda <b>12–18</b> en 0.5 según poe2wiki (otras guías lo citan como «≈10 usos») <span class="tealtxt">(verificar)</span>. Cada torre admite <b>hasta 3</b> tablillas (una torre especial de bioma «City» podría llegar a 4) <span class="tealtxt">(verificar)</span>. Los rangos numéricos de arriba provienen de guías de parches previos; contrástalos con poe2db 0.5.</p>
+
+    <div class="callout tip">
+      <div class="h">🎓 Estrategia de tablillas para principiantes</div>
+      1) Completa Torres pronto: dan visibilidad, tablillas gratis y (en 0.5) puntos de Atlas. 2) Usa <b>Overseer</b> para no quedarte sin Waystones. 3) <b>No mezcles mecánicas</b> en una misma sesión: si vas a farmear Breach, pon varias tablillas de Breach en las torres que cubren tu zona. 4) <b>Agrupa 2–3 torres solapadas</b> sobre los mapas que vas a jugar para acumular cantidad y rareza. 5) No tengas miedo de gastarlas: los mapas potenciados devuelven varias veces su coste <span class="tealtxt">(≈3–5×, verificar)</span>.
+    </div>
+  </section>
+
+  <!-- MAESTROS DEL ATLAS -->
+  <section id="maestros">
+    <div class="eyebrow">Especializa tu endgame</div>
+    <h2 class="section"><span class="bar"></span>Los Maestros del Atlas</h2>
+    <p class="section-intro">Novedad de 0.5. A pesar del nombre, <b>no son «jefes de región»</b>: son tres personajes, cada uno con su propio <b>mini-árbol de 12 nodos</b>. Puedes tener <b>4 nodos activos a la vez</b> y reconfigurarlos <b>por zona antes de abrir cada mapa</b>. Funcionan como una «ascendencia del Atlas»: sesgan qué recompensas y contenido aparecen en tu farmeo. Cada maestro se desbloquea con su propia línea de misiones <span class="tealtxt">(su ubicación exacta varía entre fuentes — verificar)</span>.</p>
+    <div class="master-grid" id="master-grid"></div>
+
+    <div class="block-title">🧭 Extra: las zonas direccionales del Atlas (0.5)</div>
+    <p class="section-intro" style="margin-bottom:14px">El Atlas de 0.5 coloca cada tipo de contenido en una <b>zona fija</b>, para que puedas dirigirte hacia lo que quieras farmear. La dirección exacta de algunas mecánicas proviene de guías comunitarias <span class="tealtxt">(verificar)</span>, pero la idea general está confirmada:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Zona</th><th>Contenido</th><th>Jefe cúspide asociado</th></tr></thead>
+        <tbody>
+          <tr><td><b>Centro</b></td><td>Fortress (Fortaleza)</td><td>Arbiter of Divinity</td></tr>
+          <tr><td><b>Este</b></td><td>Abyss</td><td>—</td></tr>
+          <tr><td><b>Sur</b></td><td>Breach</td><td>Xesht, «We That Are One»</td></tr>
+          <tr><td><b>Oeste</b></td><td>Ritual</td><td>King in the Mists / the Bodach</td></tr>
+          <tr><td><b>Suroeste</b></td><td>Delirium</td><td>Tangmazu</td></tr>
+          <tr><td><b>Noreste</b></td><td>Fate of the Vaal (Templo)</td><td>Reina Atziri</td></tr>
+          <tr><td><b>Sureste</b></td><td>Runes of Aldur (mecánica de liga)</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout tip">
+      <div class="h">💡 Dato útil</div>
+      Existe además el <b>Genesis Tree</b>, que <b>no</b> es parte del Atlas: es el sistema de crafteo reelaborado de <b>Breach</b>, con ramas para cinturones, anillos, amuletos, currency y Breachstones (usa recursos «Hiveblood» y «Womb Gifts»). Fácil de confundir por el nombre.
+    </div>
+  </section>
+
+  <!-- MECÁNICAS DE MUNDO -->
+  <section id="mecanicas">
+    <div class="eyebrow">Lo que te encuentras jugando</div>
+    <h2 class="section"><span class="bar"></span>Las mecánicas de mundo, una a una</h2>
+    <p class="section-intro">Son los «encuentros» especiales que aparecen dentro de los mapas (y algunos, ya en la campaña). Cada uno tiene su propio bucle, su botín y, muchos, su tablilla para forzarlos en el Atlas. Pulsa cada mecánica para ver el detalle completo.</p>
+    <div class="chiprow" id="mech-chips"></div>
+    <div id="mech-container"></div>
+  </section>
+
+  <!-- LIGAS -->
+  <section id="ligas">
+    <div class="eyebrow">La historia del juego</div>
+    <h2 class="section"><span class="bar"></span>Las ligas, de la 0.1 a Runes of Aldur</h2>
+    <p class="section-intro">Cada versión (0.1, 0.2…) trae una <b>mecánica de liga</b> estrella, además de clases, actos y sistemas nuevos. Muchas mecánicas de liga acaban integrándose en el juego base. Pulsa cada versión para ver su detalle.</p>
+    <div class="chiprow" id="league-chips"></div>
+    <div id="league-container"></div>
+  </section>
+
+  <!-- FARMEO -->
+  <section id="farmeo">
+    <div class="eyebrow">Sacar el máximo botín</div>
+    <h2 class="section"><span class="bar"></span>Chuleta de farmeo · Runes of Aldur</h2>
+    <p class="section-intro">Guía rápida para exprimir la mecánica de la liga actual: qué <b>runas</b> meter en los Remanentes y qué <b>rumores</b> perseguir en las Grand Expeditions. La «puntuación» va de <b>S</b> (lo mejor) a <b>D/F</b> (flojo).</p>
+    <div class="callout warn">
+      <div class="h">⚠️ Son valoraciones de la comunidad, no verdades absolutas</div>
+      Esta chuleta está basada en una hoja de cálculo de la comunidad (agosto 2026). Son <b>opiniones de jugadores</b> que dependen del precio de los objetos y del estado del juego, así que <b>el orden cambia con cada parche</b> y con la economía. Úsala como orientación, no como ley.
+    </div>
+
+    <div class="farm-cols">
+      <div>
+        <div class="block-title">🪬 Qué runas meter en los Remanentes</div>
+        <p class="section-intro" style="font-size:13.5px;margin-bottom:12px">Las runas de más valor suben la <b>rareza</b> y la <b>cantidad de raros</b> del botín. Algunas potencian mucho pero hacen a los enemigos molestos de matar: si tu personaje aún es flojo, evita esas.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Runa</th><th>Puntuación</th><th>Qué hace</th></tr></thead>
+            <tbody id="runes-body"></tbody>
+          </table>
+        </div>
+        <p class="section-intro" style="margin:10px 0 0;font-size:12.5px;color:var(--dim)">Los nombres de las runas (Opulent, Bond…) aparecen en inglés dentro del juego; a su lado tienes qué hacen en español.</p>
+      </div>
+
+      <div>
+        <div class="block-title">🗺️ Mejores rumores de Grand Expedition</div>
+        <p class="section-intro" style="font-size:13.5px;margin-bottom:12px">Al pasar el ratón por una isla sin descubrir, el juego te muestra una pista (el «rumor») que te dice qué tipo de mapa y qué recompensa hay. Ve a por los mejor valorados.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Pista / Rumor</th><th>Recompensa</th><th>Punt.</th></tr></thead>
+            <tbody id="rumours-body"></tbody>
+          </table>
+        </div>
+        <div class="callout tip" style="margin-top:14px">
+          <div class="h">💡 El rumor estrella</div>
+          <b>Fallen Stars</b> (mapa «Moor», recompensa de piedras rúnicas) es el mejor con diferencia (S++++). Prioriza siempre la <b>Saga de Aldur</b> o el mejor material rúnico, lo que más valga en el mercado.
+        </div>
+      </div>
+    </div>
+
+    <div class="block-title" style="margin-top:26px">🐉 Jefes de las expediciones</div>
+    <p class="section-intro" style="font-size:13.5px;margin-bottom:12px">Algunas islas esconden un jefe. Estos son los que salen en la hoja de la comunidad, con su valoración de recompensa:</p>
+    <div class="tablewrap" style="max-width:640px">
+      <table>
+        <thead><tr><th>Pista / Rumor</th><th>Jefe</th><th>Punt.</th></tr></thead>
+        <tbody id="bosses-body"></tbody>
+      </table>
+    </div>
+    <div class="callout tip">
+      <div class="h">🎓 Cómo usar esta chuleta de novato</div>
+      1) Empieza con runas de rareza «seguras» (que no enfurezcan ni compliquen a los enemigos) hasta que tu personaje aguante. 2) Guarda los <b>Logbooks</b> (los libros que abren las Grand Expeditions) para cuando tengas tiempo de exprimir una isla entera. 3) Persigue los rumores de puntuación alta y vende lo que no uses: así financias tu progreso.
+    </div>
+  </section>
+
+  <!-- CONSEJOS -->
+  <section id="consejos">
+    <div class="eyebrow">De veterano a novato</div>
+    <h2 class="section"><span class="bar"></span>Consejos esenciales para tu primer personaje</h2>
+    <p class="section-intro">Los errores que casi todo el mundo comete al empezar en Path of Exile. Interiorizar esto te ahorrará muchísima frustración en la campaña y la transición al endgame.</p>
+    <div class="grid g3" id="tips-grid"></div>
+  </section>
+
+  <!-- GLOSARIO -->
+  <section id="glosario">
+    <div class="eyebrow">Diccionario rápido</div>
+    <h2 class="section"><span class="bar"></span>Glosario de términos</h2>
+    <p class="section-intro">Todos los términos técnicos que aparecen en la guía, explicados en una línea. Usa el buscador para filtrar.</p>
+    <input class="search" id="glossearch" type="text" placeholder="🔍 Busca un término… (ej: Waystone, Tribute, Ascendencia)">
+    <div class="glos" id="glos-grid"></div>
+    <div class="noresult" id="glos-none" style="display:none">No hay términos que coincidan con tu búsqueda.</div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Guía educativa no oficial creada para aprender. Path of Exile 2 es propiedad de <b>Grinding Gear Games</b>. Datos recopilados en agosto de 2026; contrasta las cifras marcadas «(verificar)» con las notas de parche oficiales.</p>
+    <div class="src">
+      Fuentes: aRPG Timeline · Maxroll · Mobalytics · PoE Vault · Overgear · Wiki Fextralife · poe2db · Boostmatch · KeenGamer.
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Subir">↑</button>
+
+<script>
+/* ---------- DATA ---------- */
+const basics = [
+  {ico:"🔄",h:"Liga (League)",p:"Una «temporada». Cada varios meses el juego se reinicia con una mecánica nueva, empiezas un personaje desde cero y todos compiten en igualdad."},
+  {ico:"⚙️",h:"Mecánica de liga",p:"El sistema estrella de cada temporada. Da recompensas propias y suele <b>integrarse en el juego base</b> cuando llega la liga siguiente."},
+  {ico:"🧙",h:"Clase y Ascendencia",p:"La <b>clase</b> es tu personaje base (Guerrero, Bruja…). La <b>ascendencia</b> es la especialización que eliges después y le da sus poderes únicos."},
+  {ico:"💰",h:"Currency (divisas)",p:"No hay «oro»: los orbes sirven a la vez de <b>moneda</b> y de <b>material de crafteo</b>. Craftear = gastar currency."},
+  {ico:"🔨",h:"Crafting",p:"Modificar objetos con currency o esencias para darles mejores <b>prefijos y sufijos</b> (los modificadores del objeto)."},
+  {ico:"🗺️",h:"Mapas y Atlas",p:"El endgame: abres <b>Mapas</b> con Waystones y progresas por el <b>Atlas</b>, el gran mapa de mundos donde farmeas y peleas contra los jefes finales."},
+  {ico:"🛡️",h:"Capas defensivas",p:"Cómo no morir: <b>Vida</b>, <b>Energy Shield</b>, evasión, armadura, bloqueo, resistencias… PoE2 añade también <b>Runic Ward</b> y <b>Deflection</b>."},
+  {ico:"👑",h:"Pinnacle / Uber Boss",p:"Los jefes cúspide del endgame. Requieren llaves o fragmentos que farmeas con las mecánicas, y sueltan el mejor botín del juego."}
+];
+
+const mechanics = [
+  {
+    id:"breach", e:"🟣", name:"Breach", role:"Oleadas rápidas · divisas",
+    lead:"Grietas dimensionales moradas. Una de las mecánicas más rentables si tu personaje mata rápido, porque premia la densidad y la velocidad.",
+    steps:["Al acercarte aparece una gran mano morada; al tocarla se abre un anillo que se expande.","Salen oleadas de monstruos. Matarlos dentro del anillo lo mantiene abierto; si paras, se cierra.","Tocas «Clasped Hands» para aumentar los Breach Splinters que soltará.","Al final aparecen varios raros; al matarlos, termina el encuentro."],
+    tablet:"Breach Precursor Tablet",
+    rewards:["<b>Breach Splinters</b> → se juntan (≈300, verificar) en una <b>Breachstone</b> para acceder al dominio del jefe.","<b>Catalysts</b>: currency que mejora la calidad de anillos y amuletos.","<b>Breach Rings</b>, anillos exclusivos de alta calidad.","Jefe cúspide: <b>Xesht, «We That Are One»</b>."],
+    tip:"No pises la mano hasta estar listo para matar sin parar. Si tu build limpia lento, el anillo se cierra antes de estabilizarse. Empieza sin acumular tablillas."
+  },
+  {
+    id:"expedition", e:"⛏️", name:"Expedición", role:"Runes of Aldur · Remanentes · Logbooks",
+    lead:"En PoE2 la «Expedición» NO es la mecánica genérica de PoE1: es la propia mecánica de la liga actual, <b>Runes of Aldur</b>. Colocas explosivos para detonar <b>Remanentes</b> rúnicos y eliges tu recompensa insertando runas.",
+    steps:[
+      "En la campaña, el NPC <b>Farrow</b> te introduce la mecánica; desde entonces aparecen <b>Remanentes sueltos</b> por las zonas y por los mapas.",
+      "En cada Remanente insertas <b>runas</b> para elegir la recompensa (más runas = más botín, pero enemigos más peligrosos). Tienen entre 3 y 9 ranuras.",
+      "Colocas explosivos encadenados y <b>detonas</b>: los monstruos cercanos resucitan potenciados según las runas usadas.",
+      "Los derrotas para cobrar el botín: currency, runas, alloys y <b>Verisium</b>."
+    ],
+    tablet:"NO es una tablilla — se amplía con Logbooks y Sagas (ver recompensas)",
+    rewards:[
+      "<b>Expediciones pequeñas</b> dentro de los mapas + <b>Remanentes sueltos</b> por el mundo.",
+      "<b>Grand Expeditions</b>: se abren con <b>Logbooks</b>, que activan «Uncharted Waters» en el Atlas (islas con 2–3× de densidad de Remanentes, +1 nivel de área y hasta 3 mods).",
+      "<b>Aldur's Saga</b>: un Omen que potencia mucho las Grand Expeditions y garantiza un mínimo de ranuras de runa (5/6/7).",
+      "<b>Verisium</b> → <b>Liquid Verisium</b> (rerollea la recompensa y las ranuras del Remanente antes de detonar) y <b>Runic Alloys</b>."
+    ],
+    tip:"Los <b>Logbooks</b> caen al principio de los jefes de la questline (Vorana, Medved, Uhtred, Olroth…) y luego se compran en el mercado. Corrección clave: los Logbooks y las Sagas <b>NO son tablillas</b>, son objetos propios de la Expedición.",
+    note:"Corrección (gracias a la comunidad): mi versión anterior describía la Expedición de <b>PoE1</b> (excavar «Artefactos» de facciones con vendedores). En <b>PoE2 0.5</b> la Expedición es la mecánica de liga <b>Runes of Aldur</b>: Remanentes con runas, Logbooks para las Grand Expeditions y Sagas de Aldur. <b>No existe una «Expedition Precursor Tablet»</b> como tal."
+  },
+  {
+    id:"ritual", e:"🩸", name:"Ritual", role:"Bola de nieve · Tributo",
+    lead:"Altares rúnicos que resucitan a los monstruos que acabas de matar. Recompensa a quien limpia con densidad, porque el botín se acumula de altar en altar.",
+    steps:["Limpias los monstruos dentro del círculo rúnico del altar.","Activas el altar: esos enemigos resucitan más fuertes.","Los vuelves a matar para ganar <b>Tribute</b> (moneda local del mapa).","Los enemigos se acumulan en los altares siguientes, subiendo el Tribute total."],
+    tablet:"Ritual Precursor Tablet",
+    rewards:["Con <b>Tribute</b> compras, <b>difieres</b> (con descuento futuro) o <b>rerolleas</b> recompensas.","Sobre todo <b>Únicos</b> y <b>Omens</b> (muy valiosos para crafteo).","Jefe: <b>King in the Mists</b>, con varios niveles de dificultad que dan puntos de Atlas."],
+    tip:"El Tribute NO pasa de un mapa a otro: gástalo o se pierde. Al principio conviene <b>diferir</b> los objetos caros en vez de comprarlos: acumulas descuentos y rinde mucho más. Juega mapas con alto «pack size»."
+  },
+  {
+    id:"delirium", e:"🌫️", name:"Delirium", role:"Niebla · alto riesgo",
+    lead:"Una niebla que cubre el mapa y hace a los enemigos mucho más peligrosos, pero con botín muy superior. Cuanto más te adentras, más recompensa… y más peligro.",
+    steps:["Activas el <b>Espejo de Delirium</b> cerca del inicio del mapa.","La niebla se extiende y debes <b>avanzar sin parar</b>: si te detienes, se resetea.","Una barra marca tu profundidad; el botín escala con ella.","Aparecen fragmentos que potencian enemigos y botín o te llevan a arenas selladas."],
+    tablet:"Delirium Precursor Tablet",
+    rewards:["<b>Distilled Emotions</b>: currency para «anointar» amuletos (grabar un Notable) e instilar Waystones.","<b>Simulacrum Splinters</b> → un <b>Simulacrum</b> (oleadas con modificadores negativos).","Jefe: <b>Tangmazu</b>, junto a una versión reflejada del jefe del mapa."],
+    tip:"No entres a Delirium sin buen «clear speed» y sostenibilidad: si te retrasas, la niebla te alcanza y pierdes el botín. Empieza con pocas capas y sube poco a poco."
+  },
+  {
+    id:"abyss", e:"🕳️", name:"Abyss", role:"Grietas · Huesos",
+    lead:"Grietas que serpentean por el suelo generando monstruos. Regresó como mecánica de liga en 0.3 y en 0.5 forma parte del juego base.",
+    steps:["Aparece una fisura que drena la vida de los monstruos cercanos.","Sigues su rastro matando enemigos empoderados que van emergiendo.","La fisura puede llevar a un <b>Abyssal Trove</b> (cofre) o a las <b>Abyssal Depths</b>.","Derrotas a los comandantes abisales para el botín final."],
+    tablet:"Abyss Precursor Tablet",
+    rewards:["<b>Ancient Bones</b>: se usan en el «Well of Souls» para imbuir modificadores abisales ocultos en el equipo.","En 0.5.3, el Trove final suelta <b>Desecrated Currency</b> garantizada <span class='tealtxt'>(verificar)</span>.","Jefes de facción abisal con materiales convertibles a Divines."],
+    tip:"Sella las fisuras rápido: los abisales escalan y pueden volverse letales si tardas. Baja a las profundidades solo cuando puedas sostener el pico de daño."
+  },
+  {
+    id:"essence", e:"💠", name:"Essence", role:"Mejora garantizada",
+    lead:"Monstruos aprisionados en cristales de esencia. Al liberarlos y matarlos obtienes Essences, una divisa que garantiza cierto tipo de modificador al mejorar un objeto.",
+    steps:["Encuentras uno o varios monstruos encerrados en cristales.","Los liberas (se vuelven más fuertes) y los derrotas.","Sueltan <b>Essences</b> del tipo correspondiente.","Aplicas la Essence a un objeto para forzar un modificador concreto."],
+    tablet:"— (aparece de forma natural; se potencia con nodos del Atlas)",
+    rewards:["<b>Essences</b> de crafteo, que dan un modificador garantizado (útil para builds).","En 0.2 «Dawn of the Hunt» se añadió <b>corromperlas</b> con Vaal Orb para variantes especiales."],
+    tip:"Las esencias son una de las formas más fiables de craftear de novato porque el resultado es predecible: guárdalas y úsalas cuando busques un modificador específico."
+  },
+  {
+    id:"strongbox", e:"📦", name:"Strongboxes", role:"Cofres · oleada",
+    lead:"Cofres especiales repartidos por los mapas. Al abrirlos generan una oleada de monstruos y sueltan un botín acorde a su tipo (currency, gemas, mapas…).",
+    steps:["Encuentras un cofre destacado con un tipo concreto.","Al abrirlo se sella la zona y aparece una oleada de enemigos.","Los derrotas para acceder al botín.","Puedes mejorarlos con currency antes de abrirlos para más recompensa."],
+    tablet:"— (interacción de mapa)",
+    rewards:["Botín temático según el tipo de cofre (divisas, gemas, objetos únicos…).","Modificables para subir cantidad y rareza antes de abrir."],
+    tip:"Prepárate antes de abrir uno «peligroso»: la oleada puede ser dura. Los cofres modificados con mods de peligro dan mucho más botín, pero solo si sobrevives."
+  },
+  {
+    id:"rogue", e:"🗡️", name:"Rogue Exiles", role:"Mini-jefes",
+    lead:"Otros exiliados enemigos que aparecen en los mapas como pequeños jefes con habilidades propias. Al morir sueltan equipo y botín.",
+    steps:["Aparece un exiliado hostil con su propio kit de habilidades.","Peleas contra él como si fuera un mini-jefe.","Al derrotarlo suelta objetos, a veces con rareza alta.","Hay nodos de Atlas dedicados a hacerlos más frecuentes y valiosos."],
+    tablet:"— (potenciable vía Atlas)",
+    rewards:["Equipo y objetos variados, ocasionalmente de buena rareza.","Buena fuente de piezas para completar tu build en la fase media."],
+    tip:"Trátalos con respeto: algunos pegan fuerte. Son una fuente cómoda de equipo mientras subes; no los ignores en la progresión temprana."
+  },
+  {
+    id:"vaal", e:"🏛️", name:"Vaal / Templo", role:"Fate of the Vaal",
+    lead:"Contenido corrupto de la civilización Vaal. Fue la mecánica de liga de 0.4 «Fate of the Vaal» y quedó integrada: exploras y personalizas el Templo de Atziri.",
+    steps:["Activas <b>Vaal Beacons</b> por las zonas matando monstruos corruptos.","Con los faros encendidos se abre el portal al Templo.","Recibes «cartas de sala» y montas un templo de varias salas, buscando sinergias por adyacencia.","Avanzas hasta el jefe <b>Royal Architect</b> y, finalmente, la <b>Reina Atziri</b>."],
+    tablet:"— (integrado como contenido core del Atlas en 0.5)",
+    rewards:["Currency de crafteo Vaal de alto nivel y dispositivos como el <b>Corruption Altar</b>.","Recompensas únicas y modificadores de riesgo/recompensa mediante corrupción."],
+    tip:"La corrupción es irreversible y algunas salas pueden destruir objetos: planifica la distribución del templo antes de gastar recursos y no corrompas nada que no puedas reemplazar."
+  },
+  {
+    id:"trials", e:"⚔️", name:"Ascensión (Trials)", role:"Puntos de ascendencia",
+    lead:"No es una mecánica de mapa, pero es clave: así consigues los 8 puntos de tu Ascendencia. En PoE2 hay dos «pruebas» con estilo roguelike.",
+    steps:["<b>Trial of the Sekhemas</b>: recorrido con salas y una barra de <b>Honour</b> que actúa como vida separada; si se agota, fallas.","<b>Trial of Chaos</b>: oleadas donde acumulas «tribulaciones» (debuffs) que debes gestionar.","Accedes en la campaña (Actos 2 y 3) y luego en endgame con llaves de nivel creciente.","Cada nivel superado otorga pares de puntos hasta completar los 8."],
+    tablet:"— (contenido de acceso propio)",
+    rewards:["<b>8 puntos de Ascendencia</b> en total, que definen la identidad de tu build.","Botín adicional dentro de cada prueba."],
+    tip:"En la Trial of the Sekhemas la <b>Honour</b> es tu verdadera vida: evita el daño en vez de tanquearlo. En PoE2 NO existe el «Sanctum» de PoE1 como tal; su equivalente es esta prueba."
+  }
+];
+
+const leagues = [
+  {
+    v:"0.1.0", name:"Lanzamiento en Acceso Anticipado", date:"6 dic 2024", color:"#74b7ea", tag:{cls:"base",txt:"Punto de partida"},
+    mechLbl:"Base del juego", mechName:"El comienzo de todo",
+    mechDesc:"No fue una liga con mecánica temporal, sino la salida del juego: la campaña (3 actos + repetición en dificultad «Cruel»), 6 clases y todos los sistemas fundamentales, incluido el endgame del Atlas con sus 7 sistemas y sus jefes cúspide.",
+    feats:[
+      {e:"🧙",t:"6 clases iniciales",d:"Witch, Sorceress, Monk, Warrior, Ranger y Mercenary (de 12 planeadas), cada una con sus ascendencias."},
+      {e:"📖",t:"Campaña de 3 actos",d:"Historia narrativa que enseña las mecánicas; al terminar se repite en «Cruel» hasta ~nivel 65, la puerta al endgame."},
+      {e:"🗺️",t:"Atlas y Waystones",d:"El endgame: mapas abiertos con Waystones, árbol de pasivas del Atlas y las primeras Torres y Tablillas."},
+      {e:"💎",t:"Uncut Gems y defensas",d:"Gemas sin tallar que eliges al usarlas, y todas las capas defensivas y de crafteo base del juego."}
+    ],
+    tip:"Todo lo que aprendas aquí (moverte, esquivar con dodge roll, socketear gemas, mantener resistencias) te servirá para siempre. Llega a los jefes con las resistencias elementales en positivo."
+  },
+  {
+    v:"0.2.0", name:"Dawn of the Hunt", date:"4 abr 2025", color:"#e0a05a", tag:null,
+    mechLbl:"Mecánica de liga", mechName:"Corrupted Essences + Cleansing",
+    mechDesc:"Girraba en torno a corromper Essences y purgar la corrupción del endgame. Aplicas un Vaal Orb sobre un encuentro de Essence para «corromperlo» (resultado impredecible: reroll, mejora a Greater o duplicado), y en el endgame limpias un «Corrupted Nexus» del que se propaga la aflicción.",
+    feats:[
+      {e:"🏹",t:"Nueva clase: Huntress",d:"Guerrera Azmeri de lanza con estilo «pega y corre»: dashes, parry con broquel (Buckler) y combate mixto."},
+      {e:"🔱",t:"Lanzas y Bucklers",d:"+25 habilidades nuevas centradas en lanzas, con variantes elementales, y dos nuevas clases de objeto."},
+      {e:"⭐",t:"Nuevas ascendencias",d:"Amazon y Ritualist (Huntress), Lich (Witch), Tactician (Mercenary) y Smith of Kitava (Warrior)."},
+      {e:"🔮",t:"Nueva currency",d:"<b>Fracturing Orb</b> (fija un modificador de forma permanente) y <b>Crystalline Shards</b> para puntos del Atlas."}
+    ],
+    tip:"No corrompas con Vaal Orb tus Essences buenas sin querer arriesgar: la corrupción es una tirada. Guárdala para cuando busques específicamente las variantes corruptas."
+  },
+  {
+    v:"0.3.0", name:"The Third Edict", date:"29 ago 2025", color:"#b494f2", tag:null,
+    mechLbl:"Mecánica de liga", mechName:"Rise of the Abyssal (regreso del Abyss)",
+    mechDesc:"Vuelve el Abyss con más profundidad: fisuras que drenan la vida de los monstruos y generan abisales potenciados. Al sellarlas se revelan Abyssal Troves y rutas a las Abyssal Depths. Sueltan «Ancient Bones», que imbuyen modificadores abisales ocultos en tu equipo mediante el «Well of Souls».",
+    feats:[
+      {e:"🏝️",t:"Acto 4 (Karui / Ngamakanui)",d:"Viaje a Kingsmarch y 8 islas con progresión no lineal, ~una docena de jefes nuevos y +100 tipos de enemigos."},
+      {e:"💎",t:"Revolución de gemas de soporte",d:"Se elimina el límite de una por personaje: puedes enlazar la misma a varias skills, con niveles Regular → Greater → Perfect."},
+      {e:"🏃",t:"Sprint + Deflection",d:"Correr sin límite fuera de combate, y «Deflection», una capa defensiva ligada a la evasión."},
+      {e:"🤝",t:"Comercio asíncrono",d:"Tras reclutar a la NPC Ange, vendes objetos aunque estés desconectado."}
+    ],
+    tip:"Poder apilar gemas de soporte cambió mucho las builds: experimenta combinándolas. Sella las fisuras de Abyss rápido, porque los abisales escalan si tardas."
+  },
+  {
+    v:"0.4.0", name:"The Last of the Druids", date:"12 dic 2025", color:"#84cf95", tag:null,
+    mechLbl:"Mecánica de liga", mechName:"Fate of the Vaal (Templo de Atziri)",
+    mechDesc:"Activas 6 Vaal Beacons matando monstruos corruptos para abrir el Templo de Atziri, y luego montas un templo personalizable de 6 salas (Corrupción, Sacrificio, Alquimia…) buscando sinergias por adyacencia. Progresas del templo «presente» al «pasado», con el jefe Royal Architect y, al final, la Reina Atziri.",
+    feats:[
+      {e:"🐺",t:"Nueva clase: Druida",d:"Primera híbrida Fuerza/Inteligencia. Cambia entre forma humana (staves y magia) y formas animales (Oso, Lobo, Wyvern) con Talismanes."},
+      {e:"🏛️",t:"Salas y Medallones",d:"La Corruption Chamber permite re-corromper objetos (50% de riesgo); los Medallones actúan como cartas de sala y mejoras permanentes."},
+      {e:"💎",t:"+30 gemas de soporte",d:"Nuevos soportes (Spell Totem, Fan the Flames…) y reajuste de decenas de gemas existentes."},
+      {e:"🕳️",t:"Abyss integrado",d:"La mecánica Abyss de 0.3 pasa a formar parte permanente del endgame base."}
+    ],
+    tip:"El templo «decae» tras cada run: planifica dónde colocas las salas de recompensa alta antes de gastar Medallones. El Druida es ideal si te gusta la versatilidad melee-caster."
+  },
+  {
+    v:"0.5.0", name:"Return of the Ancients", date:"29 may 2026", color:"#d8b464", tag:{cls:"current",txt:"● Liga actual"},
+    mechLbl:"Mecánica de liga · Runes of Aldur", mechName:"Runes of Aldur (Runas de Aldur)",
+    mechDesc:"La mecánica actual. Aparecen «Ezomyte Remnants», pilares con ranuras donde insertas runas para elegir una recompensa; a cambio, los monstruos cercanos resucitan y se potencian según las runas usadas. Cuantas más runas pongas, más oleadas y más peligro, pero mejor botín. El NPC <b>Farrow</b> te introduce el «runesmithing». En el endgame, los <b>Logbooks</b> abren las «Grand Expeditions» (islas con mucha más densidad de Remanentes) y las <b>Sagas de Aldur</b> las potencian aún más.",
+    feats:[
+      {e:"🪬",t:"Más de 100 runas nuevas",d:"Socketeables en tu equipo además de servir para las recetas de recompensa. Las fuentes varían en el total (100+/150+) <span class='tealtxt'>(verificar)</span>."},
+      {e:"🛡️",t:"Runic Ward + Kalguuran Skills",d:"Una reserva defensiva extra (segunda «vida») que alimenta 40+ habilidades nuevas sin requisitos de color ni atributo <span class='tealtxt'>(verificar)</span>."},
+      {e:"⚒️",t:"Nueva currency de crafteo",d:"<b>Verisium</b> (para Runic Ward y runeforging) y <b>Runic Alloys</b> (quitan un mod aleatorio y añaden uno garantizado)."},
+      {e:"🌊",t:"Endgame ampliado",d:"Rework del Atlas con zonas direccionales por mecánica, los <b>Maestros del Atlas</b> (Doryani, Hilda, Jado), Grand Expeditions/Logbooks y nuevos jefes cúspide."}
+    ],
+    tip:"Al ser la liga actual, es el mejor momento para empezar: comunidad activa, guías frescas y economía desde cero. Empieza insertando 1–2 runas por pilar y monta Runic Ward pronto como colchón defensivo."
+  }
+];
+
+const glossary = [
+  ["Waystone","Piedra que abre un mapa de endgame al colocarla en el Map Device. Tiene tier y modificadores."],
+  ["Atlas","El gran mapa de mundos del endgame, con su propio árbol de pasivas para personalizar el farmeo."],
+  ["Torre (Lost/Precursor Tower)","Nodo especial del Atlas; al completarlo revela la zona y habilita ranuras para tablillas."],
+  ["Tablilla (Precursor Tablet)","Objeto que se inserta en una torre y aplica mecánicas y botín a los mapas de su radio."],
+  ["Irradiar","Aplicar el efecto de una tablilla a un mapa dentro del radio de la torre. Un mapa no se irradia dos veces."],
+  ["Currency","Divisas/orbes que sirven de moneda y de material de crafteo a la vez."],
+  ["Crafting","Modificar objetos con currency, esencias, etc. para mejorar sus prefijos y sufijos."],
+  ["Prefijo / Sufijo","Los dos tipos de modificadores de un objeto. Un raro puede tener hasta 3 de cada."],
+  ["Implícito / Explícito","El implícito es el modificador base de la base del objeto; los explícitos son los que se añaden al craftear."],
+  ["Ascendencia","Especialización de clase que da poderes únicos. Se consigue con las Trials (8 puntos)."],
+  ["Keystone / Notable / Mastery","Tipos de nodo del árbol de pasivas: Keystone cambia reglas, Notable da bonos fuertes, Mastery elige un efecto."],
+  ["Breach Splinter","Fragmento de Breach; juntando muchos formas una Breachstone para el jefe."],
+  ["Tribute","Moneda local del Ritual para comprar, diferir o rerollear recompensas. No pasa entre mapas."],
+  ["Omen","Objeto de Ritual que altera el resultado de otra currency al craftear. Muy valioso."],
+  ["Distilled Emotions","Currency de Delirium para «anointar» amuletos e instilar Waystones."],
+  ["Simulacrum","Encuentro de oleadas de Delirium con modificadores negativos; se forma con Splinters."],
+  ["Ancient Bones","Currency de Abyss que imbuye modificadores abisales ocultos en el equipo."],
+  ["Essence","Currency que garantiza un tipo de modificador al craftear. Sale de monstruos encapsulados."],
+  ["Runic Ward","Capa defensiva de 0.5: una segunda reserva de vida que alimenta las Kalguuran Skills."],
+  ["Verisium","Metal de 0.5 que cae de los Ezomyte Remnants; se usa para Runic Ward y runeforging."],
+  ["Deflection","Capa defensiva de 0.3 ligada a la evasión: si evades, reduce aún más el daño."],
+  ["Pinnacle / Uber Boss","Jefes cúspide del endgame; sueltan el mejor botín y requieren llaves o fragmentos."],
+  ["DPS / EHP","Daño por segundo / Vida efectiva (cuánto daño aguantas contando todas tus defensas)."],
+  ["League Starter","Build pensada para empezar una liga barata y con poco equipo."],
+  ["Clear speed","Velocidad a la que limpias un mapa. Clave para Breach, Delirium y Ritual."],
+  ["Pack size","Densidad de monstruos de un mapa. A más densidad, más botín en la mayoría de mecánicas."]
+];
+
+const classes = [
+  {emoji:"⚔️", name:"Warrior", attr:"Fuerza", diff:["f","Principiante"],
+    desc:"Melé pesado con mazas: grandes golpes, acumulación de Stun y mucha armadura. Lento pero tanque y perdonador.",
+    asc:[["Warbringer","Tótems ancestrales y warcries; muy sostenible."],["Titan","Golpes demoledores con temblores secundarios y stun enorme."],["Smith of Kitava","Forja un arma-compañera y manipula armadura."]]},
+  {emoji:"🔮", name:"Witch", attr:"Inteligencia", diff:["f","Principiante (invocador)"],
+    desc:"Hechicera oscura: invocadora de esbirros, daño de Caos y maldiciones. Cómoda si dejas que peleen tus minions.",
+    asc:[["Infernalist","Invoca un sabueso infernal y adopta forma demoníaca; fuego/caos."],["Blood Mage","Convierte vida en recurso para conjurar."],["Lich","Maestro del Caos y las maldiciones, apoyado en Energy Shield."]]},
+  {emoji:"🏹", name:"Ranger", attr:"Destreza", diff:["m","Media"],
+    desc:"Arquera de largo alcance, movilidad y proyectiles. Segura a distancia pero exige buen posicionamiento.",
+    asc:[["Deadeye","Tiro experto: más proyectiles, alcance y velocidad."],["Pathfinder","Especialista en frascos que aplican veneno, sangrado o electrificación."]], soon:"Tercera ascendencia aún por anunciar."},
+  {emoji:"🥋", name:"Monk", attr:"Destreza / Inteligencia", diff:["h","Avanzada"],
+    desc:"Bastón (quarterstaff): golpes rápidos, combos y movilidad, con Evasión + Energy Shield. Ritmo exigente.",
+    asc:[["Invoker","Libera ondas elementales al asestar críticos."],["Acolyte of Chayula","Cambia Spirit por «Darkness», una capa defensiva; daño de caos."],["Martial Artist","(0.5) Técnicas «hollow» y runas tatuadas que dan bonos de estadística.",1]]},
+  {emoji:"🎯", name:"Mercenary", attr:"Destreza / Fuerza", diff:["f","Principiante"],
+    desc:"Ballestas y granadas: gestión de munición y versatilidad a distancia. De las campañas más rápidas y seguras.",
+    asc:[["Witchhunter","Anti-magia: repele hechizos a cambio de menos defensa."],["Gemling Legionnaire","Incrusta gemas en su carne para potenciar skills y atributos."],["Tactician","Lluvias de flechas y estandartes de apoyo."]]},
+  {emoji:"✨", name:"Sorceress", attr:"Inteligencia", diff:["f","Principiante"],
+    desc:"Conjuros elementales (fuego, frío, rayo). El caster clásico a distancia; excelente primer personaje.",
+    asc:[["Stormweaver","Especialista elemental: aplica Shock/Freeze y gran daño."],["Chronomancer","Manipula el tiempo: congela y se teletransporta al pasado."],["Disciple of Varashta","Ligada al djinn Varashta; temática de fuego/arena (builds «Sandscorcher»).",0]]},
+  {emoji:"🔱", name:"Huntress", attr:"Destreza", diff:["m","Media"],
+    desc:"(Añadida en 0.2) Guerrera de lanza con estilo «pega y corre»: dashes, parry con broquel y furia primal.",
+    asc:[["Amazon","Lanza de precisión y golpes certeros."],["Ritualist","Temática de sangre/rituales y potenciadores primales."],["Spiritwalker","(0.5) Comanda bestias espíritu: Ciervo, Búho y Oso.",1]]},
+  {emoji:"🐻", name:"Druid", attr:"Fuerza / Inteligencia", diff:["h","Avanzada"],
+    desc:"(Añadida en 0.4) Cambiaformas: conjuros primales a distancia en forma humana y melé brutal en forma animal.",
+    asc:[["Shaman","Invocación primal y densidad de esbirros (detalle: verificar)."],["Oracle","Mapeo y cambio de forma ofensivo (detalle: verificar)."]], soon:"Tercera ascendencia aún por anunciar."}
+];
+
+const builds = [
+  {cls:"Ranger · Deadeye", name:"Ice Shot / Snipe", why:"La favorita de la comunidad: limpieza rapidísima y daño enorme a un solo objetivo, y la congelación te protege. La mejor opción a distancia para novatos.", tags:["Para empezar liga","Fácil-media","Barata y escalable"], dmg:"Frío"},
+  {cls:"Witch · Lich", name:"Essence Drain / Contagion", why:"La reina de jugar en solitario (sin comerciar): daño de caos «por el tiempo» que aguanta bien los reajustes, muy cómoda y resistente. Se juega con pocos botones.", tags:["Barata","Muy fácil","Fiable"], dmg:"Caos (con el tiempo)"},
+  {cls:"Mercenary · Witchhunter/Tactician", name:"Granadas / Ballesta", why:"De las campañas más rápidas del juego y no necesita objetos únicos. Apenas la tocaron los reajustes de 0.5.", tags:["Para empezar liga","Muy barata","Media"], dmg:"Físico/Fuego"},
+  {cls:"Druid · Oracle", name:"Plantas / Tótems", why:"De las opciones más seguras y estables para empezar: campaña cómoda, pocos botones y sin únicos obligatorios. Casi «manos libres».", tags:["Fácil","Barata","Estable"], dmg:"Naturaleza"},
+  {cls:"Warrior · Titan", name:"Slam / Martillo", why:"Cuerpo a cuerpo resistente: aplasta grupos de enemigos sin caer de un golpe. Prioriza sobrevivir sobre pegar. Buena opción melé segura.", tags:["Media","Coste medio","Aguanta mucho"], dmg:"Físico"},
+  {cls:"Sorceress · Stormweaver", name:"Spark / Archmage", why:"Mago clásico de gran limpieza que escala su daño con el maná. Un arquetipo fiable liga tras liga.", tags:["Media","Escalable"], dmg:"Rayo"},
+  {cls:"Witch · Infernalist", name:"Esqueletos (esbirros)", why:"La opción de invocador más recomendada: tus esbirros pelean por ti. Muy indulgente para aprender el juego avanzado.", tags:["Fácil","Esbirros","Indulgente"], dmg:"Fuego/Físico"},
+  {cls:"Huntress · Spiritwalker", name:"Twister", why:"La mejor para farmear mapas en 0.5, salió casi intacta de los reajustes. Pero exige buenas manos: NO como primer personaje.", tags:["Avanzada","Muy usada ahora","Medio-alto"], dmg:"Frío/Físico"},
+  {cls:"Monk · Martial Artist", name:"Tempest Bell / Combo", why:"La más reforzada en 0.5: espejismos y daño explosivo que trivializan el contenido. Solo para jugadores con experiencia.", tags:["Difícil","Techo muy alto","Muy usada ahora"], dmg:"Físico/Golpe"}
+];
+
+const starterTraits = [
+  {ico:"🛡️",h:"Difícil de matar",p:"Buena vida o Energy Shield y varias capas defensivas. Sobrevivir importa más que el DPS mientras aprendes."},
+  {ico:"🏹",h:"A distancia o con control",p:"Atacar de lejos o congelar/aturdir evita que te rodeen. El melé puro perdona menos errores."},
+  {ico:"💰",h:"Barato y sin únicos",p:"Que funcione con objetos raros normales, sin depender de ítems caros ni crafteo avanzado para arrancar."},
+  {ico:"🎮",h:"Perdona errores (pocos botones)",p:"Pocas teclas y sin combos frágiles. Los daños «por el tiempo» (veneno, quemadura) y los invocadores son especialmente indulgentes."},
+  {ico:"🗺️",h:"Bueno en campaña y mapeo",p:"Que no se derrumbe al llegar al endgame; algunos builds brillan solo con equipo caro."},
+  {ico:"📈",h:"Escalable",p:"Que mejore claramente al meter currency, para no tener que rehacer el personaje enseguida."}
+];
+
+const masters = [
+  {emoji:"🕵️", color:"#74b7ea", name:"Jado", spec:"Spycraft · Espionaje",
+    lore:"Miembro de la Order of the Djinn. El maestro del botín «robado» y la manipulación del mapa.",
+    foc:"Se centra en <b>Strongboxes</b>, cofres, «Anomaly Maps» y duplicar recompensas. Nodos como <i>Trove Seekers</i> (duplica cofres raros)."},
+  {emoji:"🏹", color:"#84cf95", name:"Hilda", spec:"Hunting · Caza",
+    lore:"Cazadora de bestias poderosas. El maestro de los jefes y los enemigos únicos.",
+    foc:"Se centra en <b>monstruos únicos, jefes de mapa, Azmeri Spirits y jefes cúspide</b>. <i>Mighty Prey</i> mejora jefes de mapa; <i>Patient Battue</i> convierte raros en jefes."},
+  {emoji:"🔬", color:"#b494f2", name:"Doryani", spec:"Science · Ciencia",
+    lore:"El comodín «todoterreno». El maestro de la irradiación y la travesía del Atlas.",
+    foc:"Se centra en limpiar el <b>Corrupted Nexus</b>, <b>irradiar</b> mapas, revives extra y potenciar jefes cúspide. <i>Disengaged Safeties</i> irradia áreas."}
+];
+
+const tips = [
+  {ico:"🔥",h:"Sube tus resistencias al máximo",p:"Fuego, frío y rayo deben estar al 75% (el tope) antes de cada jefe importante. Es la causa nº1 de muertes de novatos. Cada acto reduce tus resistencias, así que renuévalas."},
+  {ico:"🤸",h:"Usa el dodge roll",p:"La esquiva activa es tu mejor defensa en PoE2. Muchos ataques de jefe son esquivables: aprende sus patrones en vez de intentar tanquearlo todo."},
+  {ico:"💠",h:"No vendas todo lo que recoges",p:"Guarda la currency (orbes) y las gemas: son tu material de mejora. Vender objetos a NPC por «oro» rinde poco; el valor está en la currency y el intercambio con jugadores."},
+  {ico:"🔁",h:"Reasignar el árbol es barato al principio",p:"Cambiar tus pasivas cuesta poco en niveles bajos. No tengas miedo de experimentar con el árbol de habilidades: equivocarte pronto no es grave."},
+  {ico:"💎",h:"Enlaza gemas de soporte pronto",p:"Tu daño se multiplica al añadir soportes a tus habilidades. Desde 0.3 puedes reutilizar la misma gema de soporte en varias skills: aprovéchalo."},
+  {ico:"🧪",h:"Cuida tus frascos (flasks)",p:"Vida y maná se recuperan sobre todo con frascos, que se rellenan matando enemigos. Mantén sus modificadores actualizados; son parte de tu supervivencia."},
+  {ico:"👟",h:"La velocidad de movimiento importa",p:"Unas botas con velocidad de movimiento mejoran TODO: esquivas mejor, farmeas más rápido y mueres menos. Prioriza ese modificador desde el principio."},
+  {ico:"🗺️",h:"En el endgame, sostén tus Waystones",p:"El error clásico es quedarse sin mapas. Coge nodos de Atlas y tablillas Overseer que devuelvan Waystones para no frenar tu progresión."},
+  {ico:"📚",h:"Apóyate en guías, sin miedo",p:"PoE2 es enorme. Seguir una guía de build de la comunidad para tu primer personaje es lo normal, no «hacer trampa». Entenderás el juego mucho más rápido."}
+];
+
+const runes = [
+  {name:"Opulent", tier:"S+", cls:"S", desc:"Mayor rareza de objetos en los monstruos."},
+  {name:"Bond", tier:"S+", cls:"S", desc:"Más enemigos raros y con más modificadores."},
+  {name:"Death", tier:"A", cls:"A", desc:"Los enemigos abatidos se fusionan en otros más fuertes."},
+  {name:"Time", tier:"A", cls:"A", desc:"Los enemigos abatidos reviven con más rareza."},
+  {name:"Power", tier:"B", cls:"B", desc:"Enfurece a los monstruos. Buen botín y poco molesto."},
+  {name:"Oath", tier:"C", cls:"C", desc:"Los monstruos invocan aliados. Muy molesto de limpiar."},
+  {name:"Soul", tier:"C", cls:"C", desc:"«Unión de almas». Muy molesto de limpiar."},
+  {name:"Life", tier:"C", cls:"C", desc:"Los monstruos comparten vida. Muy molesto de limpiar."}
+];
+
+const rumours = [
+  {name:"Fallen Stars", rew:"Piedras rúnicas", tier:"S++++", cls:"S"},
+  {name:"Cold as ice", rew:"Expedición antigua", tier:"A+", cls:"A"},
+  {name:"Nothing to drink", rew:"Aceites (Oils)", tier:"A+", cls:"A"},
+  {name:"Sulphite!", rew:"Más rareza de objetos", tier:"A", cls:"A"},
+  {name:"Endless Cliffs", rew:"Rareza / Exiliados enemigos", tier:"A", cls:"A"},
+  {name:"Unknown Ruins", rew:"Líneas ley (Leylines)", tier:"B", cls:"B"},
+  {name:"It's Warm", rew:"Experiencia / Beyond / tesoros", tier:"B-", cls:"B"},
+  {name:"Something Fishy", rew:"Oro", tier:"C", cls:"C"},
+  {name:"Bleak and Awful", rew:"Cofres (Strongboxes)", tier:"C", cls:"C"}
+];
+
+const bosses = [
+  {name:"Stardrinker", boss:"Uhtred", tier:"A+", cls:"A"},
+  {name:"Origin of the Fall", boss:"Olroth", tier:"B", cls:"B"},
+  {name:"Last To Fall", boss:"Vorana", tier:"F", cls:"D"},
+  {name:"End of the Circle", boss:"Medved", tier:"F", cls:"D"}
+];
+
+/* ---------- RENDER ---------- */
+const $ = s => document.querySelector(s);
+const el = (t,c) => { const e=document.createElement(t); if(c)e.className=c; return e; };
+
+// basics
+const bg = $("#basics-grid");
+basics.forEach(b=>{ const c=el("div","card"); c.innerHTML=`<div class="ico">${b.ico}</div><h3>${b.h}</h3><p>${b.p}</p>`; bg.appendChild(c); });
+
+// classes
+const cg=$("#class-grid");
+classes.forEach(c=>{
+  const ascHtml=c.asc.map(a=>`<div class="a${a[2]===1?' new':''}"><span class="nm">${a[0]}</span><span class="tx">${a[1]}</span></div>`).join("");
+  const soon=c.soon?`<div class="soon">＋ ${c.soon}</div>`:"";
+  const card=el("div","class-card");
+  card.innerHTML=`
+    <div class="top"><span class="emoji">${c.emoji}</span>
+      <div><h3>${c.name}</h3><div class="attr">${c.attr}</div></div>
+      <span class="diff ${c.diff[0]}">${c.diff[1]}</span>
+    </div>
+    <div class="desc">${c.desc}</div>
+    <div class="asc">${ascHtml}${soon}</div>`;
+  cg.appendChild(card);
+});
+
+// builds
+const buildg=$("#build-grid");
+builds.forEach((b,i)=>{
+  const tags=b.tags.map(t=>`<span class="t">${t}</span>`).join("")+`<span class="t dmg">${b.dmg}</span>`;
+  const card=el("div","build");
+  card.innerHTML=`
+    <div class="bh"><span class="rank">${i+1}</span><h4>${b.name}</h4></div>
+    <div class="cls">${b.cls}</div>
+    <p>${b.why}</p>
+    <div class="tags">${tags}</div>`;
+  buildg.appendChild(card);
+});
+
+// starter traits
+const stg=$("#starter-traits");
+starterTraits.forEach(t=>{ const c=el("div","card"); c.innerHTML=`<div class="ico">${t.ico}</div><h3>${t.h}</h3><p>${t.p}</p>`; stg.appendChild(c); });
+
+// masters
+const mg=$("#master-grid");
+masters.forEach(m=>{
+  const card=el("div","master");
+  card.innerHTML=`
+    <div class="mh"><div class="av" style="background:${m.color}22;color:${m.color}">${m.emoji}</div>
+      <div><h3>${m.name}</h3><div class="spec">${m.spec}</div></div></div>
+    <p>${m.lore}</p>
+    <div class="foc">${m.foc}</div>`;
+  mg.appendChild(card);
+});
+
+// tips
+const tg=$("#tips-grid");
+tips.forEach(t=>{ const c=el("div","card"); c.innerHTML=`<div class="ico">${t.ico}</div><h3>${t.h}</h3><p>${t.p}</p>`; tg.appendChild(c); });
+
+// farmeo
+const runesBody=$("#runes-body");
+runes.forEach(r=>{ const tr=el("tr"); tr.innerHTML=`<td><span class="rune-name">${r.name}</span></td><td><span class="tier ${r.cls}">${r.tier}</span></td><td>${r.desc}</td>`; runesBody.appendChild(tr); });
+const rumBody=$("#rumours-body");
+rumours.forEach(r=>{ const tr=el("tr"); tr.innerHTML=`<td><b style="color:var(--text)">${r.name}</b></td><td>${r.rew}</td><td><span class="tier ${r.cls}">${r.tier}</span></td>`; rumBody.appendChild(tr); });
+const bossBody=$("#bosses-body");
+bosses.forEach(r=>{ const tr=el("tr"); tr.innerHTML=`<td><b style="color:var(--text)">${r.name}</b></td><td>${r.boss}</td><td><span class="tier ${r.cls}">${r.tier}</span></td>`; bossBody.appendChild(tr); });
+
+// mechanics
+const mchips = $("#mech-chips"), mcont = $("#mech-container");
+mechanics.forEach((m,i)=>{
+  const chip=el("div","chip"+(i===0?" active":""));
+  chip.innerHTML=`<span class="e">${m.e}</span>${m.name}`;
+  chip.onclick=()=>selectMech(i);
+  mchips.appendChild(chip);
+
+  const d=el("div","detail"+(i===0?" show":"")); d.id="mech-"+i;
+  const noteHtml = m.note ? `<div class="callout warn"><div class="h">⚠️ Estado actual</div>${m.note}</div>` : "";
+  d.innerHTML=`
+    <div class="mech-head" style="background:radial-gradient(600px 200px at 100% 0%, rgba(216,180,100,.12), transparent 70%), linear-gradient(180deg,var(--panel2),var(--panel));border-top:3px solid var(--gold)">
+      <span class="big">${m.e}</span>
+      <div><h3>${m.name}</h3></div>
+      <div class="role">${m.role}</div>
+    </div>
+    <div class="mech-body">
+      <p class="lead">${m.lead}</p>
+      ${noteHtml}
+      <div class="subgrid">
+        <div class="box"><div class="bh">▶️ Cómo funciona</div><ol class="steps-inline">${m.steps.map(s=>`<li>${s}</li>`).join("")}</ol></div>
+        <div class="box"><div class="bh">🎁 Recompensas</div><ul>${m.rewards.map(r=>`<li>${r}</li>`).join("")}</ul>
+          <div class="tabtag"><span class="d"></span>Tablilla: <b style="color:var(--text)">${m.tablet}</b></div>
+        </div>
+      </div>
+      <div class="callout tip"><div class="h">🎓 Consejo para principiantes</div>${m.tip}</div>
+    </div>`;
+  mcont.appendChild(d);
+});
+function selectMech(i){
+  document.querySelectorAll("#mech-chips .chip").forEach((c,j)=>c.classList.toggle("active",j===i));
+  document.querySelectorAll("#mech-container .detail").forEach((d,j)=>d.classList.toggle("show",j===i));
+}
+
+// leagues
+const lchips=$("#league-chips"), lcont=$("#league-container");
+leagues.forEach((lg,i)=>{
+  const last=i===leagues.length-1;
+  const chip=el("div","chip"+(last?" active":""));
+  chip.innerHTML=`<span class="e" style="width:10px;height:10px;border-radius:50%;background:${lg.color};display:inline-block"></span>${lg.name} <span style="color:var(--dim);font-size:12px">${lg.v}</span>`;
+  chip.onclick=()=>selectLeague(i);
+  lchips.appendChild(chip);
+
+  const d=el("div","detail"+(last?" show":"")); d.id="lg-"+i;
+  const tagHtml=lg.tag?`<span class="tag ${lg.tag.cls}">${lg.tag.txt}</span>`:"";
+  const feats=lg.feats.map(f=>`<div class="box"><div class="bh">${f.e} ${f.t}</div><p>${f.d}</p></div>`).join("");
+  d.innerHTML=`
+    <div class="lg-head" style="background:radial-gradient(600px 200px at 100% 0%, ${lg.color}22, transparent 70%), linear-gradient(180deg,var(--panel2),var(--panel));border-top:3px solid ${lg.color}">
+      <div><div class="patch">Versión ${lg.v}</div><h3>${lg.name}</h3>${tagHtml}</div>
+      <div class="meta"><div>Lanzamiento</div><div class="date">${lg.date}</div></div>
+    </div>
+    <div class="lg-body">
+      <div class="hl" style="border-left-color:${lg.color}">
+        <div class="lbl">${lg.mechLbl}</div><h4>${lg.mechName}</h4><p>${lg.mechDesc}</p>
+      </div>
+      <div class="block-title">✨ Novedades principales</div>
+      <div class="subgrid">${feats}</div>
+      <div class="callout tip"><div class="h">🎓 Consejo para principiantes</div>${lg.tip}</div>
+    </div>`;
+  lcont.appendChild(d);
+});
+function selectLeague(i){
+  document.querySelectorAll("#league-chips .chip").forEach((c,j)=>c.classList.toggle("active",j===i));
+  document.querySelectorAll("#league-container .detail").forEach((d,j)=>d.classList.toggle("show",j===i));
+}
+
+// glossary
+const gg=$("#glos-grid");
+function renderGlos(filter=""){
+  gg.innerHTML="";
+  const f=filter.trim().toLowerCase();
+  const items=glossary.filter(([t,p])=>!f||t.toLowerCase().includes(f)||p.toLowerCase().includes(f));
+  $("#glos-none").style.display=items.length?"none":"block";
+  items.forEach(([t,p])=>{ const e=el("div","term"); e.innerHTML=`<h4>${t}</h4><p>${p}</p>`; gg.appendChild(e); });
+}
+renderGlos();
+$("#glossearch").addEventListener("input",e=>renderGlos(e.target.value));
+
+// nav active + to top
+const secs=[...document.querySelectorAll("section[id]")];
+const links=[...document.querySelectorAll("nav.top a.navlink")];
+const obs=new IntersectionObserver(es=>{
+  es.forEach(x=>{ if(x.isIntersecting){
+    const id=x.target.id; links.forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+id));
+  }});
+},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>obs.observe(s));
+
+const tt=$("#totop");
+window.addEventListener("scroll",()=>tt.classList.toggle("show",window.scrollY>600));
+tt.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+</script>
+</body>
+</html>
